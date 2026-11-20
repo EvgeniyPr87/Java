@@ -41,7 +41,6 @@ public class Main {
 
         System.out.println("Введите название товара для поиска: ");
         consolProduct.nextLine();
-        consolProduct.nextLine();
         String nameFind = consolProduct.nextLine();
 
 
