@@ -33,16 +33,16 @@ public class Main {
         }
         System.out.println("--------------------------");
         System.out.println("Введите позицию для удаления: ");
-        String shopDel =scanner.nextLine().trim();
+        String shopDel =scanner.nextLine().toUpperCase().trim();
 
-        boolean removed=shoppingList.remove(shopDel);
+        boolean removed=shoppingList.remove(shopDel.toUpperCase());
         if(removed){
             System.out.println("Товар"+shopDel+"удален");
         }else{
             System.out.println("Товар"+shopDel+"в списке не найден");
         }
 
-        System.out.println("писок после удаления ");
+        System.out.println("Список после удаления ");
         System.out.println("---------------------");
         for(String s:shoppingList){
             System.out.println(s);
