@@ -29,7 +29,14 @@ public class Main {
         }catch (ConcurrentModificationException e){
             System.out.println("Ошибка ConcurrentModificationException "+e.getMessage());
         }
-
+        Iterator<Integer> it =numbers.iterator();
+        while (it.hasNext()){
+            Integer number = it.next();
+            if(number %2==0){
+                it.remove();
+            }
+        }
+        System.out.println("Список после безопасного удаления через итератор: "+numbers);
 
 
     }
