@@ -4,8 +4,33 @@ package practicalWork_7.task3;
 //Написать код, который в цикле for-each пытается удалить из списка все чётные числа через list.remove(number)
 // прямо во время перебора — и убедиться, что программа падает с ConcurrentModificationException
 
+import java.util.ArrayList;
+import java.util.ConcurrentModificationException;
+import java.util.Iterator;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
+
+        List<Integer> numbers=new ArrayList<>();
+        for(int i=1; i<=10; i++){
+            numbers.add(i);
+        }
+        System.out.println("Исходный список: "+numbers);
+
+        try {
+            for(Integer number:numbers){
+                if(number%2==0){
+                    numbers.remove(number);
+                }
+                System.out.println("Список после удаления: "+numbers);
+            }
+
+        }catch (ConcurrentModificationException e){
+            System.out.println("Ошибка ConcurrentModificationException "+e.getMessage());
+        }
+
+
 
     }
 }
